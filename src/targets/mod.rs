@@ -7,6 +7,9 @@ mod win;
 #[cfg(target_os = "linux")]
 mod linux;
 
+#[cfg(target_os = "windows")]
+unsafe impl Send for Window {}
+
 #[derive(Debug, Clone)]
 pub struct Window {
     pub id: u32,
@@ -18,6 +21,9 @@ pub struct Window {
     #[cfg(target_os = "macos")]
     pub raw_handle: core_graphics_helmer_fork::window::CGWindowID,
 }
+
+#[cfg(target_os = "windows")]
+unsafe impl Send for Display {}
 
 #[derive(Debug, Clone)]
 pub struct Display {
